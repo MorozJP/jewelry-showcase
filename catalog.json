@@ -1,0 +1,74 @@
+{
+  "contacts": {
+    "telegramUsername": null,
+    "phone": null
+  },
+  "products": [
+    {
+      "id": "01",
+      "name": "Фиолетовое колье",
+      "category": "Колье",
+      "description": "Асимметричное колье с фиолетовыми камнями, светлыми бусинами и каплевидной подвеской.",
+      "materials": "Аметист, жемчуг Майорка",
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    },
+    {
+      "id": "02",
+      "name": "Красно-бежевый комплект",
+      "category": "Колье и браслет",
+      "description": "Колье и браслет с красными и бежевыми бусинами. Светлая крупная бусина выделяется на границе двух цветов.",
+      "materials": null,
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    },
+    {
+      "id": "03",
+      "name": "Бирюзово-красное колье",
+      "category": "Колье",
+      "description": "Тонкая нить бирюзовых бусин с несколькими красными бусинами неправильной формы в центре.",
+      "materials": null,
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    },
+    {
+      "id": "04",
+      "name": "Чёрно-белый комплект",
+      "category": "Колье и браслет",
+      "description": "Чёрные плоские и белые округлые бусины, серебристые вставки между белыми бусинами и крупная светлая бусина в каждом украшении.",
+      "materials": null,
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    },
+    {
+      "id": "05",
+      "name": "Ярко-жёлтый комплект",
+      "category": "Колье и браслет",
+      "description": "Ярко-жёлтые бусины перемежаются небольшими цветными вставками в колье и браслете.",
+      "materials": null,
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    },
+    {
+      "id": "06",
+      "name": "Нежно-жёлтый комплект",
+      "category": "Колье и браслет",
+      "description": "Колье и браслет в мягком жёлтом оттенке. Светлые бусины сочетаются с золотистыми деталями.",
+      "materials": null,
+      "size": null,
+      "price": null,
+      "availability": null,
+      "care": null
+    }
+  ]
+}

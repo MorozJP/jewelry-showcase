@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ebe2">
+  <title>Карточка изделия · Украшения ручной работы</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body data-page="item">
+  <a class="skip" href="#main">К&nbsp;содержанию</a>
+  <header class="header shell">
+    <span class="brand-slot">Место для&nbsp;логотипа</span>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Основная навигация">
+      <a href="./#collection">Коллекция</a>
+      <a href="./#about">О&nbsp;мастере</a>
+      <a href="./#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="item-page shell" id="main" tabindex="-1">
+    <a class="back" href="./#collection"><span class="arrow arrow--left" aria-hidden="true"></span> К&nbsp;коллекции</a>
+    <div id="item" aria-busy="true"></div>
+    <p id="item-status" class="status" role="status" hidden></p>
+    <noscript><p>Для просмотра изделия включите JavaScript.</p></noscript>
+  </main>
+
+  <footer class="footer shell">
+    <p>Украшения ручной работы</p>
+    <a href="./#contacts">Контакты</a>
+  </footer>
+</body>
+</html>

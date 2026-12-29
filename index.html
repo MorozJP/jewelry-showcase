@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Витрина авторских украшений Анастасии. Рассмотрите колье и комплекты ручной работы с разных ракурсов.">
+  <meta name="theme-color" content="#f2ebe2">
+  <title>Украшения ручной работы · Коллекция Анастасии</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">К&nbsp;содержанию</a>
+  <header class="header shell">
+    <span class="brand-slot">Место для&nbsp;логотипа</span>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Основная навигация">
+      <a href="#collection">Коллекция</a>
+      <a href="#about">О&nbsp;мастере</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Украшения</span> <span>ручной работы</span></h1>
+          <p>Детали, в&nbsp;которых узнаёшь себя</p>
+          <a class="button hero-button" href="#collection">Смотреть коллекцию</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="./assets/hero.jpg" width="1536" height="1024" alt="Колье со светлыми бусинами на известняке" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="collection shell" id="collection" aria-labelledby="collection-title" tabindex="-1">
+      <div class="collection-header">
+        <h2 id="collection-title">Коллекция</h2>
+        <p>Колье и&nbsp;комплекты ручной работы</p>
+      </div>
+      <div id="catalog" class="catalog" aria-busy="true"></div>
+      <p id="catalog-status" class="status" role="status" hidden></p>
+      <noscript><p>Для просмотра каталога включите JavaScript.</p></noscript>
+    </section>
+
+    <section class="about shell" id="about" aria-labelledby="about-title" tabindex="-1">
+      <img src="./assets/04-model.jpg" alt="Чёрно-белое колье на шее и браслет на запястье" width="1080" height="1440" loading="lazy" decoding="async">
+      <div class="about-copy">
+        <h2 id="about-title">О&nbsp;мастере</h2>
+        <p>У&nbsp;бабушки была огромная шкатулка с&nbsp;бижутерией. На&nbsp;её столе, между духами и&nbsp;журналами, всегда лежали клипсы, широкие браслеты, бусы и&nbsp;кольца. С&nbsp;них и&nbsp;началась моя любовь к&nbsp;украшениям.</p>
+        <p>Около двух лет назад на&nbsp;маркете в&nbsp;петербургском Севкабеле мне понравились идеи мастеров, но&nbsp;хотелось других камней и&nbsp;размеров. Я собрала украшение сама. Сначала делала для&nbsp;себя, а&nbsp;потом друзья стали спрашивать, можно&nbsp;ли заказать такие&nbsp;же.</p>
+        <p>Больше всего люблю сочетать цвета, добавлять гематит и&nbsp;подбирать фурнитуру.</p>
+        <p class="signature">Анастасия</p>
+      </div>
+    </section>
+
+    <section class="contacts shell" id="contacts" aria-labelledby="contacts-title" tabindex="-1">
+      <h2 id="contacts-title">Контакты</h2>
+      <div class="contact-actions" id="contact-action">
+        <button class="button contact-button" type="button" disabled>Контакты уточняются</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <p>Украшения ручной работы</p>
+    <a href="#main">Наверх <span class="arrow arrow--up" aria-hidden="true"></span></a>
+  </footer>
+</body>
+</html>
