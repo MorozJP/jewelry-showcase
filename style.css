@@ -150,6 +150,7 @@ body[data-page="home"] .header { position: absolute; top: 0; inset-inline: 0; mi
 
 .gallery { grid-area: gallery; min-width: 0; }
 .gallery-zoom { display: grid; place-items: center; position: relative; width: 100%; padding: 0; border: 0; height: clamp(290px, 58vw, 685px); background: #f3e5db; }
+.gallery-zoom { overflow: hidden; touch-action: pan-y pinch-zoom; }
 .gallery-zoom img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .zoom-label, .icon-button { display: grid; place-items: center; width: 44px; height: 44px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); font-size: 22px; }
 .zoom-label { position: absolute; bottom: 12px; right: 12px; }
@@ -162,7 +163,8 @@ body[data-page="home"] .header { position: absolute; top: 0; inset-inline: 0; mi
 .photo-dialog::backdrop { background: #251c16b5; }
 body:has(.photo-dialog[open]) { overflow: hidden; }
 .photo-dialog-inner { position: relative; padding: 10px 55px; }
-.photo-dialog img { height: min(74vh, 800px); object-fit: contain; }
+.photo-dialog img { height: min(74vh, 800px); object-fit: contain; touch-action: pan-y pinch-zoom; }
+.photo-dialog-inner { overflow: hidden; }
 .photo-dialog button { position: absolute; z-index: 1; }
 .photo-close { top: 8px; right: 8px; }
 .photo-previous { top: calc(50% - 22px); left: 8px; }
@@ -215,7 +217,8 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("./assets/hero-stone.svg") left top / calc(var(--mobile-photo-height) * .78125) auto repeat;
+    /* A single uninterrupted crop of the original stone, not a mirrored tile. */
+    background: url("./assets/hero.jpg") left center / max(345%, 1300px) auto no-repeat;
   }
   .hero-inner { display: block; min-height: 0; padding-block: 100px 22px; }
   .hero-copy { max-width: 450px; }
@@ -223,27 +226,32 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .hero p { font-size: 18px; }
   .hero::after { height: clamp(30px, 8.5vw, 58px); }
   .hero-photo { position: relative; inset: auto; width: 100%; height: var(--mobile-photo-height); mask-image: none; }
-  .hero-photo::before, .hero-photo::after {
+  /* Extend the actual upper edge into the stone, without blurring the jewellery. */
+  .hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: auto -14px calc(100% - 24px);
+    height: 76px;
+    background: url("./assets/hero.jpg") right top / max(100vw, calc(var(--mobile-photo-height) * 1.5)) calc(max(var(--mobile-photo-height), 100vw * 2 / 3) * 18) no-repeat;
+    transform: scaleY(-1);
+    filter: blur(12px);
+    mask-image: linear-gradient(to bottom, #000, #000 19px, transparent 76px);
+    pointer-events: none;
+  }
+  .hero-photo::after {
     content: "";
     position: absolute;
     inset: 0;
     background: url("./assets/hero.jpg") right center / cover no-repeat;
     filter: blur(14px);
-    pointer-events: none;
-  }
-  .hero-photo::before {
-    mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 36px, transparent 70px);
-  }
-  .hero-photo::after {
     mask-image: linear-gradient(to bottom, transparent calc(100% - 31px), #000 calc(100% - 14px), transparent);
+    pointer-events: none;
   }
   .hero-photo img {
     position: relative;
     z-index: 1;
     object-position: right center;
-    /* Soften the stone above the necklace and keep its upper beads opaque. */
-    mask-image: linear-gradient(to bottom, transparent, #000 61px, #000 94%, transparent),
-      radial-gradient(ellipse 39% 51px at 73% 54px, #000 79%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 94%, transparent);
   }
   .collection-header { display: block; }
   .collection-header p { margin-top: 8px; }

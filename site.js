@@ -171,6 +171,80 @@ function createGallery(product) {
     if (!dialog.open && event.target !== zoom) thumbnails[selected].focus();
   }
 
+  // Touch gestures use horizontal movement only; vertical scrolling and pinch zoom stay native.
+  function enableSwipe(surface, photo) {
+    let gesture = null;
+    let blockClickUntil = 0;
+    let timer;
+    const reset = () => {
+      photo.style.removeProperty('transform');
+      photo.style.removeProperty('transition');
+    };
+    surface.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch') return;
+      if (!event.isPrimary) {
+        gesture = null;
+        reset();
+        return;
+      }
+      clearTimeout(timer);
+      reset();
+      blockClickUntil = 0;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        time: performance.now(), horizontal: false };
+    });
+    surface.addEventListener('pointermove', event => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (!gesture.horizontal && Math.max(Math.abs(dx), Math.abs(dy)) > 10) {
+        if (Math.abs(dx) < Math.abs(dy) * 1.2) {
+          gesture = null;
+          return;
+        }
+        gesture.horizontal = true;
+      }
+      if (gesture.horizontal) {
+        photo.style.transform = `translateX(${dx}px)`;
+      }
+    });
+    surface.addEventListener('pointerup', event => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      const elapsed = Math.max(1, performance.now() - gesture.time);
+      const horizontal = gesture.horizontal || (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2);
+      gesture = null;
+      if (!horizontal) return;
+      blockClickUntil = performance.now() + 500;
+      if (Math.abs(dx) >= 44 || (Math.abs(dx) >= 20 && Math.abs(dx) / elapsed >= .55)) {
+        select(selected + (dx < 0 ? 1 : -1));
+        reset();
+      } else {
+        photo.style.transition = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 150ms ease-out';
+        photo.style.transform = 'translateX(0)';
+        timer = setTimeout(reset, 160);
+      }
+    });
+    const cancel = () => {
+      gesture = null;
+      clearTimeout(timer);
+      reset();
+    };
+    surface.addEventListener('pointercancel', cancel);
+    surface.addEventListener('lostpointercapture', event => {
+      if (gesture && event.pointerId === gesture.id) cancel();
+    });
+    surface.addEventListener('click', event => {
+      if (performance.now() >= blockClickUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  }
+
+  enableSwipe(zoom, mainImage);
+  enableSwipe(openPhoto, openPhoto);
+
   zoom.addEventListener('click', () => {
     updateDialog();
     dialog.showModal();
