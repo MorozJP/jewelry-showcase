@@ -215,7 +215,7 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("./assets/hero.jpg") left 38% / 375% auto no-repeat;
+    background: url("./assets/hero-stone.svg") left top / calc(var(--mobile-photo-height) * .78125) auto repeat;
   }
   .hero-inner { display: block; min-height: 0; padding-block: 100px 22px; }
   .hero-copy { max-width: 450px; }
